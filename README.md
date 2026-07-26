@@ -21,6 +21,8 @@ look for vector instructions like `vmovdqu`
 
 ## Benchmark Results
 
+### Existence
+
 | Size | Scenario | slices.Contains | SIMD | Speedup |
 |---|---|---:|---:|---:|
 | 100 | First | 1.282 ns/op | 1.388 ns/op | -0.92× |
@@ -43,3 +45,27 @@ look for vector instructions like `vmovdqu`
 | 1,000,000 | Middle | 102168 ns/op | 35375 ns/op | +2.89× |
 | 1,000,000 | RandomHit | 14585 ns/op | 4945 ns/op | +2.95× |
 | 1,000,000 | Miss | 203974 ns/op | 76484 ns/op | +2.67× |
+
+### Index
+| Size | Scenario | slices.Contains | SIMD | Speedup |
+|---|---|---:|---:|---:|
+| 100 | First | 1.331 ns/op | 1.330 ns/op | +1.00× |
+| 100 | Middle | 12.06 ns/op | 3.389 ns/op | +3.56× |
+| 100 | RandomHit | 2.216 ns/op | 1.342 ns/op | +1.65× |
+| 100 | Miss | 28.61 ns/op | 6.840 ns/op | +4.18× |
+| 1,000 | First | 1.236 ns/op | 1.332 ns/op | -0.93× |
+| 1,000 | Middle | 108.0 ns/op | 30.49 ns/op | +3.54× |
+| 1,000 | RandomHit | 68.98 ns/op | 18.88 ns/op | +3.65× |
+| 1,000 | Miss | 205.4 ns/op | 63.92 ns/op | +3.21× |
+| 10,000 | First | 1.222 ns/op | 1.330 ns/op | -0.92× |
+| 10,000 | Middle | 1017 ns/op | 311.5 ns/op | +3.26× |
+| 10,000 | RandomHit | 470.5 ns/op | 145.7 ns/op | +3.23× |
+| 10,000 | Miss | 2027 ns/op | 603.5 ns/op | +3.36× |
+| 100,000 | First | 1.313 ns/op | 1.333 ns/op | -0.98× |
+| 100,000 | Middle | 10646 ns/op | 3048 ns/op | +3.49× |
+| 100,000 | RandomHit | 15312 ns/op | 4576 ns/op | +3.35× |
+| 100,000 | Miss | 20138 ns/op | 6585 ns/op | +3.06× |
+| 1,000,000 | First | 1.223 ns/op | 1.331 ns/op | -0.92× |
+| 1,000,000 | Middle | 102647 ns/op | 38533 ns/op | +2.66× |
+| 1,000,000 | RandomHit | 14578 ns/op | 5196 ns/op | +2.81× |
+| 1,000,000 | Miss | 209590 ns/op | 84579 ns/op | +2.48× |
