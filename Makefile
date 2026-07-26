@@ -1,4 +1,4 @@
-.PHONY: run assembly clean
+.PHONY: run assembly clean fuzz
 
 run:
 	@GOEXPERIMENT=simd go run main.go
