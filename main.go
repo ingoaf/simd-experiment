@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"math/bits"
 	"simd/archsimd"
 	"slices"
 	"unsafe"
@@ -51,4 +52,40 @@ func targetIntExistsSimd(ints []int64, targetInt int64) bool {
 
 func targetIntExists(ints []int64, targetInt int64) bool {
 	return slices.Contains(ints, targetInt)
+}
+
+// targetIntIndexSimd returns the index of the first occurrence of targetInt in ints, or -1 if not present.
+func targetIntIndexSimd(ints []int64, targetInt int64) int {
+	var targetIntVector archsimd.Int64x8
+	targetIntVector = archsimd.BroadcastInt64x8(targetInt)
+
+	end := 0
+
+	// loop in 8-int64 steps with simd if possible
+	for ; end+8 <= len(ints); end += 8 {
+		// we move through the array with unsafe
+		// to avoid slice to array conversion
+		vector := archsimd.LoadInt64x8(
+			(*[8]int64)(unsafe.Pointer(&ints[end])),
+		)
+		bitmaskBits := vector.Equal(targetIntVector).ToBits()
+
+		// get the index of the element
+		if bitmaskBits > 0 {
+			return end + bits.TrailingZeros8(bitmaskBits)
+		}
+	}
+
+	// loop in regular int64 steps for the rest
+	for ; end < len(ints); end++ {
+		if ints[end] == targetInt {
+			return end
+		}
+	}
+
+	return -1
+}
+
+func targetIntIndex(ints []int64, targetInt int64) int {
+	return slices.Index(ints, targetInt)
 }
